@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Senin İçin Küçük Bir Sürpriz ✨</title>
+  <style>
+    :root {
+      --bg-1: #160c1a;
+      --bg-2: #2b132b;
+      --card: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #fff7fb;
+      --muted: #e5bfd3;
+      --accent: #ff5d8f;
+      --accent-2: #ff9ebb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, #3a1638 0%, var(--bg-1) 65%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 110, 155, 0.22);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.2) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px 28px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 93, 143, 0.16);
+      border: 1px solid rgba(255, 158, 187, 0.35);
+      color: var(--accent-2);
+      font-size: 0.85rem;
+      letter-spacing: 0.4px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      line-height: 1.2;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #ffffff, #ff9ebb, #ffd6e4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      max-width: 540px;
+      margin: 0 auto 28px;
+    }
+
+    .counter-box {
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 20px 14px;
+      margin-bottom: 28px;
+    }
+
+    .counter-title {
+      font-size: 0.9rem;
+      color: var(--accent-2);
+      margin-bottom: 14px;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .time-unit {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 14px;
+      padding: 12px 6px;
+    }
+
+    .time-unit span {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .time-unit small {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .notes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 30px;
+      text-align: left;
+    }
+
+    .note-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      padding: 16px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .note-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 158, 187, 0.45);
+    }
+
+    .note-card h3 {
+      font-size: 1rem;
+      color: var(--accent-2);
+      margin-bottom: 6px;
+    }
+
+    .note-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--accent), #ff3b77);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(255, 93, 143, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 34px rgba(255, 93, 143, 0.5);
+    }
+
+    .secret-box {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, opacity 0.5s ease, margin-top 0.5s ease;
+      background: rgba(255, 93, 143, 0.12);
+      border: 1px solid rgba(255, 158, 187, 0.3);
+      border-radius: 20px;
+      padding: 0 20px;
+    }
+
+    .secret-box.open {
+      max-height: 360px;
+      opacity: 1;
+      margin-top: 22px;
+      padding: 20px;
+    }
+
+    .secret-box p {
+      color: #fff;
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 26px 18px;
+      }
+      .counter-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts" id="hearts"></div>
+
+  <main class="container">
+    <div class="badge">SADECE SANA ÖZEL</div>
+    <h1>İyi ki Varsın, Sevgilim ✨</h1>
+    <p class="subtitle">
+      Uzaktan da yakınken de günümü güzelleştiren o kişiye küçük bir hatıra sayfası.
+      Her anı seninle daha anlamlı.
+    </p>
+
+    <div class="counter-box">
+      <div class="counter-title">Birlikte Geçen Zamanımız</div>
+      <div class="counter-grid">
+        <div class="time-unit"><span id="days">0</span><small>Gün</small></div>
+        <div class="time-unit"><span id="hours">0</span><small>Saat</small></div>
+        <div class="time-unit"><span id="minutes">0</span><small>Dakika</small></div>
+        <div class="time-unit"><span id="seconds">0</span><small>Saniye</small></div>
+      </div>
+    </div>
+
+    <section class="notes">
+      <div class="note-card">
+        <h3>En Sevdiğim Yanın</h3>
+        <p>Sohbetin, gülüşün ve en sıradan anı bile özel hissettirmen.</p>
+      </div>
+      <div class="note-card">
+        <h3>Küçük Söz</h3>
+        <p>Mesafeler ya da yoğun günler ne olursa olsun aklımın bir köşesi hep sende.</p>
+      </div>
+      <div class="note-card">
+        <h3>Bir Sonraki Plan</h3>
+        <p>İlk fırsatta güzel bir kahve, uzun bir sohbet ve bolca keyifli an.</p>
+      </div>
+    </section>
+
+    <button class="btn" id="revealBtn">Gizli Notu Aç 💌</button>
+
+    <div class="secret-box" id="secretBox">
+      <p>
+        Bu sayfayı açtığın an gülümsediysen amacına ulaştı demektir. Hayatın koşturması içinde
+        kendini yorgun hissettiğinde bile değerinin ve bende bıraktığın yerin hep aynı olduğunu bil.
+        Seni çok seviyorum. ❤️
+      </p>
+    </div>
+  </main>
+
+  <script>
+    // Burayı birlikte başladığınız tarih ile güncelle: "YYYY-MM-DDTHH:MM:SS"
+    const startDate = new Date("2026-01-01T00:00:00");
+
+    function updateCounter() {
+      const now = new Date();
+      let diff = Math.max(0, now - startDate);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      diff %= 1000 * 60 * 60 * 24;
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      diff %= 1000 * 60 * 60;
+      const minutes = Math.floor(diff / (1000 * 60));
+      diff %= 1000 * 60;
+      const seconds = Math.floor(diff / 1000);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    const revealBtn = document.getElementById("revealBtn");
+    const secretBox = document.getElementById("secretBox");
+    revealBtn.addEventListener("click", () => {
+      const isOpen = secretBox.classList.toggle("open");
+      revealBtn.textContent = isOpen ? "Gizli Notu Kapat ✨" : "Gizli Notu Aç 💌";
+    });
+
+    const heartsContainer = document.getElementById("hearts");
+    const symbols = ["♥", "♡", "✦"];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement("div");
+      el.className = "heart";
+      el.textContent = symbols[i % symbols.length];
+      el.style.left = Math.random() * 100 + "%";
+      el.style.fontSize = (14 + Math.random() * 18) + "px";
+      el.style.animationDuration = (8 + Math.random() * 10) + "s";
+      el.style.animationDelay = (-Math.random() * 12) + "s";
+      heartsContainer.appendChild(el);
+    }
+  </script>
+</body>
+</html>
